@@ -1,27 +1,60 @@
+<?php
+session_start();
+// error_reporting(0);
+include 'config.php';
+// if(strlen($_SESSION['alogin'])=="")
+//     {
+//     header("Location: index.php");
+//     }
+    
 
-
+    if (isset($_SESSION['SESSION_EMAIL'])) {
+        header("Location: welcome.php");
+        die();
+    }
+    else{
+        ?>
+ 
 <!DOCTYPE html>
 <html lang="zxx">
 
 <head>
     <title>Dashboard</title>
-    <!-- Meta tag Keywords -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8" />
     <meta name="keywords" content="Login Form" />
     <link rel = "shortcut icon" href = "images/images.png" />
-    <!-- //Meta tag Keywords -->
 
     <link href="//fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!--/Style-CSS -->
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
-    <!--//Style-CSS -->
+    <link rel="stylesheet" href="css/dashboard.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" media="screen" >
+    <link rel="stylesheet" href="css/font-awesome.min.css" media="screen" >
+    <link rel="stylesheet" href="css/animate-css/animate.min.css" media="screen" >
+    <link rel="stylesheet" href="css/lobipanel/lobipanel.min.css" media="screen" >
+    <link rel="stylesheet" href="css/toastr/toastr.min.css" media="screen" >
+    <link rel="stylesheet" href="css/icheck/skins/line/blue.css" >
+    <link rel="stylesheet" href="css/icheck/skins/line/red.css" >
+    <link rel="stylesheet" href="css/icheck/skins/line/green.css" >
+    <link rel="stylesheet" href="css/main.css" media="screen">
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
+    <script src="js/modernizr/modernizr.min.js"></script>
+    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
-    <script src="https://kit.fontawesome.com/af562a2a63.js" crossorigin="anonymous"></script>
+   
     
     <style>
+
+        @media screen and (max-width: 767px) {
+            .main-page {
+                height: 100vh !important;
+            }
+        }
 
         @media screen and (max-width: 740px) {
             .social-icons .avatar-img {
@@ -81,12 +114,64 @@
 
 </head>
 
-<body style="background-image: url('images/rivers.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat; background-attachment: fixed; ">
+<body class="top-navbar-fixed">
+    <div class="main-wrapper">
+            <?php include('includes/topbar.php');?>
+        <div class="content-wrapper">
+            <div class="content-container">
 
-    <!-- form section start -->
-    <section class="w3l-mockup-form">
+                <?php include('includes/leftbar.php');?>
+
+                <div class="main-page" style="background-image: url('images/rivers.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat; background-attachment: fixed; ">
+                    <div class="container-fluid">
+                        <div class="row page-title-div">
+                            <div class="col-sm-6">
+                                <h2 class="title">Dashboard</h2>
+
+                            </div>
+                            
+                        </div>
+
+                    </div>
+
+                    <section class="section">
+                            <div class="container-fluid">
+                                <div class="row">
+                                   <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="color: white;">
+                                        <a href='index.php' class="dashboard-stat" style="background: black">
+                                            <span class="number counter"></span>
+                                            <span class="name">Login Again</span>
+                                            <span class="bg-icon"><i class="fa fa-bank"></i></span>
+                                        </a>
+                                   </div>
+                                   <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="color: white;">
+                                        <a href='change-password.php' class="dashboard-stat grid-item-2">
+                                            <span class="number counter"></span>
+                                            <span class="name">Change Password</span>
+                                            <span class="bg-icon"><i class="fa fa-ticket"></i></span>
+                                        </a>
+                                   </div>
+                                   <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="color: white;">
+                                        <a href='forgot-password.php' class="dashboard-stat grid-item-3">
+                                            <span class="number counter"></span>
+                                            <span class="name">Forgot Password</span>
+                                            <span class="bg-icon"><i class="fa fa-file-text"></i></span>
+                                        </a>
+                                   </div>
+
+                                </div>
+                               
+                            </div>
+                            
+                        </section>
+                        
+                </div>
+            </div>
+        </div>
+    </div>    
+
+    <!-- <section class="w3l-mockup-form">
         <div class="container">
-            <!-- /form -->
             <div class="workinghny-form-grid">
                 <div class="main-mockup" style="height: 500px !important;">
                     <div class="alert-close">
@@ -110,10 +195,8 @@
                     </div>
                 </div>
             </div>
-            <!-- //form -->
         </div>
-    </section>
-    <!-- //form section start -->
+    </section> -->
 
     <script src="js/jquery.min.js"></script>
     <script>
@@ -123,9 +206,66 @@
                     $('.main-mockup').remove();
                 });
             });
+
+            $('.nav_icon').click(function() {
+                $('#wrapper').toggle('toggled')
+            })
+        });
+
+        $(function(){
+
+            // Welcome notification
+            toastr.options = {
+                "closeButton": true,
+                "debug": false,
+                "newestOnTop": false,
+                "progressBar": false,
+                "positionClass": "toast-bottom-right",
+                "preventDuplicates": false,
+                "onclick": null,
+                "showDuration": "300",
+                "hideDuration": "1000",
+                "timeOut": "5000",
+                "extendedTimeOut": "1000",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "fadeIn",
+                "hideMethod": "fadeOut"
+            }
+            toastr["success"]( "Welcome on Board, Phyrunez User!");
+
         });
     </script>
 
+    <!-- <script src="js/jquery/jquery-2.2.4.min.js"></script> -->
+    <script src="js/jquery-ui/jquery-ui.min.js"></script>
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <script src="js/pace/pace.min.js"></script>
+    <script src="js/lobipanel/lobipanel.min.js"></script>
+    <script src="js/iscroll/iscroll.js"></script>
+
+
+    <script src="js/prism/prism.js"></script>
+    <script src="js/waypoint/waypoints.min.js"></script>
+    <script src="js/counterUp/jquery.counterup.min.js"></script>
+    <script src="js/amcharts/amcharts.js"></script>
+    <script src="js/amcharts/serial.js"></script>
+    <script src="js/amcharts/plugins/export/export.min.js"></script>
+    <link rel="stylesheet" href="js/amcharts/plugins/export/export.css" type="text/css" media="all" />
+    <script src="js/amcharts/themes/light.js"></script>
+    <script src="js/toastr/toastr.min.js"></script>
+    <script src="js/icheck/icheck.min.js"></script>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/production-chart.js"></script>
+    <script src="js/traffic-chart.js"></script>
+    <script src="js/task-list.js"></script>
+
 </body>
 
-</html>
+</html> 
+<?php } ?> 
+
+
+

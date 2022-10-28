@@ -45,6 +45,12 @@
     <!--//Style-CSS -->
 
     <script src="https://kit.fontawesome.com/af562a2a63.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.0.0/animate.min.css"/>
 
 </head>
 
@@ -55,7 +61,7 @@
         <div class="container">
             <!-- /form -->
             <div class="workinghny-form-grid">
-                <div class="main-mockup" style="height: 570px !important;">
+                <div class="main-mockup animate__animated animate__pulse" style="height: 570px !important;">
                     <div class="alert-close">
                         <span class="fa fa-close"></span>
                     </div>
@@ -83,6 +89,16 @@
                         </div>
                     </div>
                 </div>
+                <div class="welcome_msg">
+                    <div class="align-center" style="margin-top: 12rem; line-height: 10px;">
+                        <h2 style="font-size: 30px; font-weight: bold; color: white; width: 60%">Dear User, Privacy is not for the passive. Continue with the link below</h2>
+                        <div style="margin-top: 20px">
+                            <button type="submit" class="btn" style="width: 22%;">
+                                <a href="change-password.php" style="color: white">Get Back</a><i class="bi bi-door-open-fill" style="color: black; padding-left: 10px"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
             <!-- //form -->
         </div>
@@ -92,11 +108,46 @@
     <script src="js/jquery.min.js"></script>
     <script>
         $(document).ready(function (c) {
+            $('.welcome_msg').hide()
             $('.alert-close').on('click', function (c) {
                 $('.main-mockup').fadeOut('slow', function (c) {
                     $('.main-mockup').remove();
                 });
+
+                $('.welcome_msg').fadeIn('slow', function (c) {
+                    $('.welcome_msg').show()
+                })
             });
+        });
+
+        $(function(){
+
+        // Counter for dashboard stats
+        // $('.counter').counterUp({
+        //     delay: 10,
+        //     time: 1000
+        // });
+
+        // Welcome notification
+        toastr.options = {
+            "closeButton": true,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-bottom-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+        toastr["success"]( "New details are to remain personal for security reasons!");
+
         });
     </script>
 

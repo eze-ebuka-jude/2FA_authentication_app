@@ -1,0 +1,26 @@
+.avatar {
+    width: 110px;
+  height: 110px;
+  border-radius: 50%;
+}
+
+.grid {
+    /* display: flex; */
+    color: white !important;
+    margin: 0 20px;
+    /* justify-content: space-around; */
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-gap: 20px;
+}
+
+.grid-item-1 {
+    background: #292929;
+}
+
+.grid-item-2 { background: #bb6b6b; }
+.grid-item-3 { background: #00c16e; }
+
+.grid-item-1, .grid-item-2 {
+    margin: 0 10px 0 0;
+}

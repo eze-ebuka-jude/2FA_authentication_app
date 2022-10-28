@@ -161,7 +161,7 @@ button:hover {
 /*-- form styling --*/
 .w3l-mockup-form {
     position: relative;
-    min-height: 100vh;
+    min-height: 100vh !important;
     z-index: 0;
     background: rgba(99, 194, 110, 0.1);
     padding: 40px 40px;
@@ -187,7 +187,6 @@ button:hover {
 }
 
 /* .workinghny-form-grid {box-shadow: 0 4px 8px 0 rgba(0,0,0,0.8);} */
-
 
 .content-wthree {
     flex-basis: 60%;
