@@ -10,9 +10,11 @@
         header("Location: welcome.php");
         die();
     }
+    
 
     $msg = "";
     include 'config.php';
+    include 'spinner.php';
 
     if (isset($_POST['submit'])) {
         $name = mysqli_real_escape_string($conn, $_POST['name']);
@@ -52,6 +54,7 @@
 
     <!--/Style-CSS -->
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/spinner.css" type="text/css" media="all" />
     <!--//Style-CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
@@ -74,12 +77,12 @@
             <div class="workinghny-form-grid" style="min-height: 300px;">
                 <div class="main-mockup animate__animated animate__pulse" style="height: 580px !important;">
                     <div class="alert-close">
-                        <span class="fa fa-close"></span>
+                        <span class="fa fa-close" style="line-height: 2"></span>
                     </div>
                     <div class="w3l_form align-self">
                         <div class="left_grid_info">
-                            <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -70px; margin-bottom: 80px; text-align: left">Phyrunez</h2>
-                            <img src="images/image7.svg" alt="">
+                            <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -30px !important; margin-bottom: 80px; text-align: left">Phyrunez</h2>
+                            <img src="images/image7.svg" alt="" />
                         </div>
                     </div>
                     <div class="content-wthree" style="height: 580px !important;">

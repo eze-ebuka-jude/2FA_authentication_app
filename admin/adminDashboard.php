@@ -2,6 +2,7 @@
 session_start();
 // error_reporting(0);
 include '../config.php';
+include '../spinner.php';
 // if(strlen($_SESSION['alogin'])=="")
 //     {
 //     header("Location: index.php");
@@ -27,6 +28,7 @@ include '../config.php';
     <link href="//fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="../css/spinner.css" type="text/css" media="all" />
     <link rel="stylesheet" href="../css/dashboard.css" type="text/css" media="all" />
     <link rel="stylesheet" href="../css/bootstrap.min.css" media="screen" >
     <link rel="stylesheet" href="../css/font-awesome.min.css" media="screen" >
@@ -49,9 +51,24 @@ include '../config.php';
     
     <style>
 
-        @media screen and (max-width: 767px) {
+        @media screen and (max-width: 1015px) {
+            .display td {
+                padding: 0.21875em 0.555em;
+            }
+        }
+
+        @media screen and (max-width: 1000px) {
+            .display_users {
+                width: 100%;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
             .main-page {
-                height: 100vh !important;
+                height: 100% !important;
+            }
+            .display_users {
+                width: 100%;
             }
         }
 
@@ -61,12 +78,40 @@ include '../config.php';
                 height: 200px;
                 width: 200px;
             }
+            .display th, td {
+                padding: 0.21875em 0.355em;
+            }
         }
+
         @media screen and (max-width: 700px) {
             .social-icons .avatar-img {
                 margin-left: 200px;
                 height: 200px;
                 width: 200px;
+            }
+            .display th, td {
+                padding: 0.21875em 0.155em;
+                font-size: 12px;
+            }
+            .display td a {
+                font-size: 10px;
+                width: 40px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .display th, td {
+                padding: 0.21875em 0.055em;
+                font-size: 10px;
+                width: 20px;
+            }
+        }
+
+        @media screen and (max-width: 560px) {
+            .display th, td {
+                padding: 0.21875em 0.055em;
+                font-size: 10px;
+                width: 20px;
             }
         }
 
@@ -75,6 +120,11 @@ include '../config.php';
                 margin-left: 180px;
                 height: 200px;
                 width: 200px;
+            }
+            .display th, td {
+                padding: 0.21875em 0.055em;
+                font-size: 10px;
+                width: 20px;
             }
         }
 
@@ -92,6 +142,16 @@ include '../config.php';
                 height: 200px;
                 width: 200px;
             }
+            .display th, td {
+                padding: 0.21875em 0.005em;
+                font-size: 8px;
+                width: 20px;
+            }
+            .display td #active--btn {
+                font-size: 8px !important;
+                border-radius: 20px;
+                padding: 0.21875em 0.005em;
+            }
         }
 
         @media screen and (max-width: 463px) {
@@ -107,6 +167,16 @@ include '../config.php';
                 margin-left: 130px;
                 height: 200px;
                 width: 200px;
+            }
+            .display th, td {
+                padding: 0.21875em 0.001em;
+                font-size: 6px;
+                width: 10px;
+            }
+            .display td #active--btn {
+                font-size: 6.3px !important;
+                border-radius: 20px !important;
+                padding: 0.21875em 0.001em;
             }
         }
     </style>
@@ -170,23 +240,23 @@ include '../config.php';
                                 <label>REGISTERED USERS</Label>
                             </div>
                             <div class = "panel-body">
-                                <button id = "show_itr" style="background-color: orange; border: orange; border-radius: 75px; padding: 10px; color: white;"><span class = "glyphicon glyphicon-plus"></span> ADD STUDENT</button>
+                                <button id = "show_itr" style="background-color: orange; border: orange; border-radius: 75px; padding: 10px; color: white;"><span class = "glyphicon glyphicon-plus"></span> ALL USERS</button>
                                 <br />
                                 <br />
-                                <table id = "table" class = "display" width = "100%" cellspacing = "0">
-                                    <thead>
+                                <table id = "table" class = "display " width = "100%" cellspacing = "0">
+                                    <thead id="theHead">
                                         <tr>
                                             <th>User Id</th>
                                             <th>Name</th>
                                             <th>Email</th>
                                             <th>Password</th>
-                                            <th><center>Action</center></th>
+                                            <th><center>Status</center></th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                     <?php
-                                        // $conn = new mysqli("localhost", "root", "", "hcpms") or die(mysqli_error());
-                                        $query = $conn->query("SELECT * FROM `users` ORDER BY `id` DESC") or die(mysqli_error());
+                                        $conn = new mysqli("localhost", "root", "", "complete") or die(mysqli_error());
+                                        $query = $conn->query("SELECT * FROM `users` ORDER BY `id`") or die(mysqli_error());
                                         while($fetch = $query->fetch_array()){
                                         // $id = $fetch['email'];
                                         // $q = $conn->query("SELECT COUNT(*) as total FROM `complaints` where `itr_no` = '$id' && `status` = 'Pending'") or die(mysqli_error());
@@ -199,15 +269,15 @@ include '../config.php';
                                             <td><?php echo $fetch['password']?></td>
                                             <!-- <td><center><a href = "complaints.php?id=<?php echo $fetch['itr_no']?>&fullname=<?php echo $fetch['fullname']?>" style="background-color: orange; font-size: 10px; border: orange; border-radius: 75px; padding: 10px; color: white;" class = "btn btn-sm">Complaints <span class = "badge" style="background-color: white; color: orange"><?php echo $f['total']?></span></a> 
                                             <a href = "edit_patient.php?id=<?php echo $fetch['itr_no']?>&fullname=<?php echo $fetch['fullname']?>" style="border-radius: 75px; padding: 10px; font-size: 10px; width: 80px;" class = "btn btn-sm btn-primary"><span class = "glyphicon glyphicon-pencil"></span> Update</a></center></td> -->
-                                            <td><center><a href = "" style="background-color: orange; font-size: 10px; border: orange; border-radius: 75px; padding: 10px; color: white;" class = "btn btn-sm">Complaints <span class = "badge" style="background-color: white; color: orange"></span></a> 
-                                            <a href = "" style="border-radius: 75px; padding: 10px; font-size: 10px; width: 80px;" class = "btn btn-sm btn-primary"><span class = "glyphicon glyphicon-pencil"></span> Update</a></center></td>
+                                            <td><center><a href = "" id="active--btn" style="background-color: orange; font-size: 12px; border: orange; border-radius: 75px; padding: 10px; color: white; width: 80px" class = "btn btn-sm">Active<span class = "badge" style="background-color: white; color: orange"></span></a> 
+                                            <!-- <a href = "" style="border-radius: 75px; padding: 10px; font-size: 10px; width: 80px;" class = "btn btn-sm btn-primary"><span class = "glyphicon glyphicon-pencil"></span> Update</a></center></td> -->
                                         </tr>
                                     <?php
                                         }
                                         $conn->close();
                                     ?>
                                     </tbody>
-                                    </table>
+                                </table>
                             </div>
                         </div>
                     </section>

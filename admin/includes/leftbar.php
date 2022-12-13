@@ -11,42 +11,33 @@
             <ul class="side-nav color-gray">
                 <li class="nav-header" style="top: 30px">
                     <!-- <a href="dashboard.php"><i class="fa fa-dashboard"></i> <span>Dashboard</span> </a>   -->
-                    <a href="#" style="text-align: center;"><img src="./../images/avatar.png" alt="avatar" class="avatar"></a>
+                    <a href="#" style="text-align: center;" class="hideIt-2"><img src="./../images/avatar.png" alt="avatar" class="avatar"></a>
                 </li>
                 <li class="nav-header text-center" style="top: 25px">
-                    <span style="font-size: 15px">
-                    <?php
-                        $query = $conn->query("SELECT * FROM `users` ORDER BY `id` DESC") or die(mysqli_error());
-                        while($fetch = $query->fetch_array()){
-                        
-                    ?>
-                        <?php echo $fetch['username'] ?>
-                    <?php 
-                        }
-                        $conn->close();
-                    ?>
+                    <span style="font-size: 25px">
+                        ADMIN
                     </span>
                     
                 </li>
 
-                <li class="nav-header" style="top: 60px">
+                <li class="nav-header" style="top: 120px">
                     <span style="font-size: 20px; color: white; font-weight: bold">Service Access</span>
                 </li>
-                <li class="has-children" style="top: 65px">
+                <li class="has-children" style="top: 135px">
                     <a href="./../index.php"><i class="fa fa-dashboard"></i> <span>Home</span> <i class="fa fa-angle-right arrow"></i></a>
                     
                 </li>
-                <li class="has-children" style="top: 65px">
+                <li class="has-children" style="top: 135px">
                     <a href="./../change-password.php"><i class="fa fa-info-circle"></i> <span>Change Password</span> <i class="fa fa-angle-right arrow"></i></a>
                     
                 </li>
-                <li class="has-children" style="top: 65px">
+                <li class="has-children" style="top: 135px">
                     <a href="./../forgot-password.php"><i class="fa fa fa-server"></i> <span>Forgot Password</span> <i class="fa fa-angle-right arrow"></i></a>
                     
                 </li>
         </div>
         <!-- /.sidebar-nav -->
-        <marquee behavior="" direction="left" style="margin-top: 10rem; width: 100%; color: white; font-weight: bold; font-size: 30px;">WELCOME BACK TO PHYRUNEZ, KEEP TRACK OF ALL REGISTERED USERS IN THE SYSTEM!</marquee>
+        <marquee class="hideIt-2" behavior="" direction="left" style="margin-top: 17rem; width: 100%; color: white; font-weight: bold; font-size: 30px;">WELCOME BACK TO PHYRUNEZ, KEEP TRACK OF ALL REGISTERED USERS IN THE SYSTEM!</marquee>
     </div>
     <!-- /.sidebar-content -->
 </div>

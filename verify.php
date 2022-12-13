@@ -11,10 +11,12 @@
         header("Location: welcome.php");
         die();
     }
+    
 
     $msg = "";
 
     include 'config.php';
+    include 'spinner.php';
 
     if (isset($_POST['submit'])) {
         $otp = $_SESSION['otp'];
@@ -41,8 +43,12 @@
             
         
             $mail->isHTML(true);
+            $mail->AddEmbeddedImage("images/images.png", "logo_1");
             $mail->Subject="Security Alert";
-            $mail->Body="<b>Dear User,</b>
+            $mail->Body="<img alt='PHPMailer' src='cid:logo_1' height='40px' width='40px'><br>
+            <h2>Phyrunez System</h2>
+            <br>
+            <b>Dear User,</b>
             <h3>There has been an attempt to login to your account.</h3>
             <p>For security reasons, kindly click on the below link to reset your password</p>
             http://192.168.252.44/complete-login/change-password.php
@@ -79,6 +85,7 @@
 
     <!--/Style-CSS -->
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/spinner.css" type="text/css" media="all" />
     <!--//Style-CSS -->
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
@@ -102,11 +109,11 @@
             <div class="workinghny-form-grid">
                 <div class="main-mockup animate__animated animate__pulse" style="height: 450px !important;">
                     <div class="alert-close">
-                        <span class="fa fa-close"></span>
+                        <span class="fa fa-close" style="line-height: 2"></span>
                     </div>
                     <div class="w3l_form align-self">
                         <div class="left_grid_info">
-                            <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -70px; margin-bottom: 80px; text-align: left">Phyrunez</h2>
+                        <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -30px !important; margin-bottom: 80px; text-align: left">Phyrunez</h2>
                             <img src="images/image4.svg" alt="">
                         </div>
                     </div>

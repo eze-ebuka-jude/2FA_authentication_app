@@ -1,6 +1,6 @@
 <?php
     session_start();
-    if (!isset($_SESSION['SESSION_EMAIL']) && $_SESSION['user_id']) {
+    if (!isset($_SESSION['SESSION_EMAIL'])) {
         header("Location: index.php");
         die();
     }

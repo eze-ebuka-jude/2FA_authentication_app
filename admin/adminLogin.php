@@ -15,6 +15,7 @@ session_start();
 
 $msg = "";
 include '../config.php';
+include '../spinner.php';
 
 if (isset($_POST['submit'])) {
     $username = mysqli_real_escape_string($conn, $_POST['username']);
@@ -50,6 +51,7 @@ if (isset($_POST['submit'])) {
 <link href="//fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <!--/Style-CSS -->
 <link rel="stylesheet" href="../css/style.css" type="text/css" media="all" />
+<link rel="stylesheet" href="../css/spinner.css" type="text/css" media="all" />
 <!--//Style-CSS -->
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
@@ -72,16 +74,23 @@ if (isset($_POST['submit'])) {
 
 <!-- form section start -->
 <section class="w3l-mockup-form">
+    <div class="wow shake" data-wow-iteration="999 tooltip" id="myId">
+        <button style="font-family: Poppins, sans-serif; border: white; border-radius: 50%; width: 12%; height: 55px; width: 55px; background: white; left: 25px; bottom: 15px; position: fixed">
+            <a href="./../landingPage.html" style="color: #00c16e;">
+                <i class="fa fa-backward"></i>
+            </a>
+        </button>
+    </div>
     <div class="container">
         <!-- /form -->
         <div class="workinghny-form-grid">
             <div class="main-mockup animate__animated animate__pulse">
                 <div class="alert-close">
-                    <span class="fa fa-close"></span>
+                    <span class="fa fa-close" style="line-height: 2"></span>
                 </div>
                 <div class="w3l_form align-self">
                     <div class="left_grid_info">
-                        <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -70px; margin-bottom: 80px; text-align: left">Phyrunez</h2>
+                    <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -30px !important; margin-bottom: 80px; text-align: left">Phyrunez</h2>
                         <img src="../images/image.svg" alt="">
                     </div>
                 </div>
@@ -103,7 +112,7 @@ if (isset($_POST['submit'])) {
                         <button name="submit" style="margin-top: 20px" class="btn" type="submit">Login</button>
                     </form>
                     <div class="social-icons">
-                        <p>Login as a User! <a href="register.php">Login</a>.</p>
+                        <p>Login as a User! <a href="../index.php">Login</a>.</p>
                     </div>
                 </div>
             </div>

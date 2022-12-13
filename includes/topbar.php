@@ -5,7 +5,7 @@
                 			<a class="navbar-brand" href="dashboard.php">
                 			    Phyrunez | User
                 			</a>
-                            <span class="small-nav-handle hidden-sm hidden-xs"><i class="fa fa-outdent"></i></span>
+                            <span class="small-nav-handle hidden-sm hidden-xs nav_icon hideIt"><i class="fa fa-outdent"></i></span>
                 			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
                 				<span class="sr-only">Toggle navigation</span>
                 				<i class="fa fa-ellipsis-v"></i>

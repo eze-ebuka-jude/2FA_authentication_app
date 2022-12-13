@@ -375,7 +375,7 @@ p.copy-footer-29 a:hover {
 
 /*-- responsive design --*/
 
-@media (max-width:736px) {
+@media screen and (max-width:736px) {
     .w3l-mockup-form .main-mockup {
         flex-direction: column;
     }
@@ -398,6 +398,10 @@ p.copy-footer-29 a:hover {
     .content-wthree .avatar-img img{
         margin-left: -200px !important;
     }
+
+    /* .align-self .left_grid_info { flex-direction: column;} */
+    .align-self .left_grid_info h2 { margin-top: -100px !important; margin-bottom: 30px; }
+    .align-self .left_grid_info img { max-width: 100% !important; }
 }
 
 @media (max-width:568px) {

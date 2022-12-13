@@ -16,6 +16,7 @@ use PHPMailer\PHPMailer\Exception;
 $msg = "";
 
 include 'config.php';
+include 'spinner.php';
 
 if (isset($_POST['submit'])) {
     $email = mysqli_real_escape_string($conn, $_POST['email']);
@@ -51,8 +52,12 @@ if (isset($_POST['submit'])) {
 
             // HTML body
             $mail->isHTML(true);
+            $mail->AddEmbeddedImage("images/images.png", "logo_1");
             $mail->Subject="Recover your password";
-            $mail->Body="<b>Dear User</b>
+            $mail->Body="<img alt='PHPMailer' src='cid:logo_1' height='40px' width='40px'><br>
+            <h2>Phyrunez System</h2>
+            <br>
+            <b>Dear User,</b>
             <h3>We received a request to reset your password.</h3>
             <p>Kindly click the link below to reset your password</p>
             localhost/complete-login/change-password.php
@@ -88,6 +93,7 @@ if (isset($_POST['submit'])) {
 
     <!--/Style-CSS -->
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/spinner.css" type="text/css" media="all" />
     <!--//Style-CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
@@ -110,11 +116,11 @@ if (isset($_POST['submit'])) {
             <div class="workinghny-form-grid">
                 <div class="main-mockup animate__animated animate__pulse" style="height: 450px !important;">
                     <div class="alert-close">
-                        <span class="fa fa-close"></span>
+                        <span class="fa fa-close" style="line-height: 2"></span>
                     </div>
                     <div class="w3l_form align-self">
                         <div class="left_grid_info">
-                            <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -100px; margin-bottom: 50px; text-align: left">Phyrunez</h2>
+                        <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -30px !important; margin-bottom: 80px; text-align: left">Phyrunez</h2>
                             <img src="images/image3.svg" alt="">
                         </div>
                     </div>

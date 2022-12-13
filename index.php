@@ -14,7 +14,9 @@
     }
 
     $msg = "";
+    
     include 'config.php';
+    include 'spinner.php';
 
     if (isset($_POST['submit'])) {
         $email = mysqli_real_escape_string($conn, $_POST['email']);
@@ -45,12 +47,16 @@
             $mail->Password = 'znciwigimqfooell';
             $mail->setFrom("ebukajudee302@gmail.com");
             $mail->addAddress($email);
-            
         
             $mail->isHTML(true);
+            $mail->AddEmbeddedImage("images/images.png", "logo_1");
             $mail->Subject="Your verify code";
-            $mail->Body="<p>Dear user, </p> <h3>Your verify OTP code is $otp <br></h3>";
-        
+            $mail->Body="<img alt='PHPMailer' src='cid:logo_1' height='40px' width='40px'><br>
+            <h2>Phyrunez System</h2>
+            <br>
+            <p>Dear user, </p> <h3>Your verify OTP code is $otp <br></h3>";
+            
+
             $mail->send();
             $mail->smtpClose();
             echo '
@@ -63,6 +69,10 @@
         }
         echo "<script>document.location.href='register.php'</script>";
     }
+
+    $email = "";
+    $password = "";
+ 
 ?>
 
 <!DOCTYPE html>
@@ -74,11 +84,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8" />
     <meta name="keywords" content="Login Form" />
-    <link rel = "shortcut icon" href = "images/images.png" />
+    <link rel="shortcut icon" href="images/images.png" />
     <!-- //Meta tag Keywords -->
     <link href="//fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!--/Style-CSS -->
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/spinner.css" type="text/css" media="all" />
     <!--//Style-CSS -->
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
@@ -95,16 +106,22 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 
+    <style>
+        #myId:before {
+            
+        }
+    </style>
+
 </head>
 
 <body style="background-image: url('images/rivers.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat; background-attachment: fixed; ">
 
     <!-- form section start -->
     <section class="w3l-mockup-form">
-        <div class="wow shake" data-wow-iteration="999 tooltip">
+        <div class="wow shake" data-wow-iteration="999 tooltip" id="myId">
             <button style="font-family: Poppins, sans-serif; border: white; border-radius: 50%; width: 12%; height: 55px; width: 55px; background: white; left: 25px; bottom: 15px; position: fixed">
-                <a href="admin/adminLogin.php" style="color: #00c16e;">
-                    <i class="fa fa-sign-in"></i>
+                <a href="landingPage.html" style="color: #00c16e;">
+                    <i class="fa fa-backward"></i>
                 </a>
             </button>
         </div>
@@ -113,12 +130,12 @@
             <div class="workinghny-form-grid">
                 <div class="main-mockup animate__animated animate__pulse">
                     <div class="alert-close">
-                        <span class="fa fa-close"></span>
+                        <span class="fa fa-close" style="line-height: 2"></span>
                     </div>
                     <div class="w3l_form align-self">
                         <div class="left_grid_info">
-                            <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -70px; margin-bottom: 80px; text-align: left">Phyrunez</h2>
-                            <img src="images/image.svg" alt="">
+                        <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -30px !important; margin-bottom: 80px; text-align: left">Phyrunez</h2>
+                            <img src="images/image.svg" alt="" />
                         </div>
                     </div>
                     <div class="content-wthree">
@@ -127,7 +144,7 @@
                         <?php echo $msg; ?>
                         <form action="" method="post">
                             <div class="col-md-6 form-group row" style="display: flex;">
-                                <input type="email" class="email" name="email" placeholder="Enter Your Email" required>
+                                <input type="email" class="email" name="email" id="email" placeholder="Enter Your Email" required>
                                 <i class="bi bi-envelope-fill" style="margin-left: -20px; margin-top: 10px; width: 20px; height: 20px;"></i>
                             </div>
                             
@@ -209,8 +226,10 @@
         });
     </script>
     <script>
-        
-        </script>
+        const clearForm = () => {
+            document.getElementById
+        }
+    </script>
 
 </body>
 

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login system</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8" />
+    <meta name="keywords" content="Admin Login" />
+    <link rel = "shortcut icon" href = "images/images.png" />
+
+    <link href="//fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/spinner.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/dashboard.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" media="screen" >
+    <link rel="stylesheet" href="css/font-awesome.min.css" media="screen" >
+    <link rel="stylesheet" href="css/animate-css/animate.min.css" media="screen" >
+    <link rel="stylesheet" href="css/lobipanel/lobipanel.min.css" media="screen" >
+    <link rel="stylesheet" href="css/toastr/toastr.min.css" media="screen" >
+    <link rel="stylesheet" href="css/icheck/skins/line/blue.css" >
+    <link rel="stylesheet" href="css/icheck/skins/line/red.css" >
+    <link rel="stylesheet" href="css/icheck/skins/line/green.css" >
+    <link rel="stylesheet" href="css/main.css" media="screen" >
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
+    <script src="../js/modernizr/modernizr.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    <link rel="stylesheet" href="landingPage.css">
+</head>
+<body>
+    <nav class="navbar top-navbar bg-white box-shadow">
+        <div class="container-fluid">
+            <div style="padding: 12px; display: flex;">
+                <img src="images/logo2-landing.webp" style="width: 40px; height: 40px; border-radius: 50%;" alt="">
+                <p style="font-size: 20px; padding: 10px 0 0 10px">Phyrunez System</p>
+            </div>
+
+            <!-- <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
+                <span class="sr-only">Toggle navigation</span>
+                <i class="fa fa-ellipsis-v"></i>
+            </button> -->
+            
+            <div class="dropdown">
+                <button type="button" class="navbar-toggle mobile-nav-toggle dropbtn collapsed nav_icon" id="nav_icon_click" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
+                    <i class="fa fa-bars" style="font-size: 40px"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="index.php" class="nav-link"><button type="button">User Login</button></a>
+                    <a href="admin/adminLogin.php" class="nav-link"><button>Admin Login</button></a>
+                </div>
+            </div>
+
+            <!-- <div class="dropdown">
+                <button class="dropbtn">Dropdown</button>
+                <div class="dropdown-content">
+                    <a href="#">Link 1</a>
+                    <a href="#">Link 2</a>
+                    <a href="#">Link 3</a>
+                </div>
+            </div> -->
+    
+            <div class="collapse navbar-collapse" id="navbar-collapse-1">
+                <ul style="margin-top: -70px" class="nav navbar-nav navbar-right" id="clickIt-1" data-dropdown-in="fadeIn" data-dropdown-out="fadeOut">
+                    <li class="nav-item"><a href="index.php" class="nav-link"><button type="button">User Login</button></a></li>
+                    <li class="nav-item"><a href="admin/adminLogin.php" class="nav-link"><button>Admin Login</button></a></li>
+                </ul>
+            </div> 
+        </div>
+    </nav>      
+    
+    <section style="min-height: 100%">
+        <div id="landingSection" style="min-height: 100%">
+            <div class="container">
+                <div style="width: 50%; margin: 170px 0 0;" class="landingSec-div">
+                    <h2 style="line-height: 46px; color: white; position: fixed; width: 320px">Two factor Authentication Login System through users Electronic mails</h2>
+                </div>
+            </div>
+        </div>
+        <div id="landingFoot">
+            <p>Created By Eze Ebuka Jude - 2022</p>
+        </div>
+    </section>
+
+
+    <script src="../js/jquery.min.js"></script>
+    <script>
+        $(document).ready(function (c) {
+            $('.alert-close').on('click', function (c) {
+                $('.main-mockup').fadeOut('slow', function (c) {
+                    $('.main-mockup').remove();
+                });
+            });
+
+            $('.nav_icon').click(function() {
+                $('#show').toggle('toggled')
+            })
+        });
+
+
+        $(function(){
+
+            // Welcome notification
+            toastr.options = {
+                "closeButton": true,
+                "debug": false,
+                "newestOnTop": false,
+                "progressBar": false,
+                "positionClass": "toast-bottom-right",
+                "preventDuplicates": false,
+                "onclick": null,
+                "showDuration": "300",
+                "hideDuration": "1000",
+                "timeOut": "5000",
+                "extendedTimeOut": "1000",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "fadeIn",
+                "hideMethod": "fadeOut"
+            }
+            toastr["success"]( "Welcome on Board, Phyrunez User!");
+
+        });
+    </script>
+
+
+    <!-- <script src="js/jquery/jquery-2.2.4.min.js"></script> -->
+    <script src="../js/jquery-ui/jquery-ui.min.js"></script>
+    <script src="../js/bootstrap/bootstrap.min.js"></script>
+    <script src="../js/pace/pace.min.js"></script>
+    <script src="../js/lobipanel/lobipanel.min.js"></script>
+    <script src="../js/iscroll/iscroll.js"></script>
+
+
+    <script src="../js/prism/prism.js"></script>
+    <script src="../js/waypoint/waypoints.min.js"></script>
+    <script src="../js/counterUp/jquery.counterup.min.js"></script>
+    <script src="../js/amcharts/amcharts.js"></script>
+    <script src="../js/amcharts/serial.js"></script>
+    <script src="../js/amcharts/plugins/export/export.min.js"></script>
+    <link rel="stylesheet" href="../js/amcharts/plugins/export/export.css" type="text/css" media="all" />
+    <script src="../js/amcharts/themes/light.js"></script>
+    <script src="../js/toastr/toastr.min.js"></script>
+    <script src="../js/icheck/icheck.min.js"></script>
+
+
+    <!-- <script src="js/main.js"></script> -->
+    <script src="../js/production-chart.js"></script>
+    <script src="../js/traffic-chart.js"></script>
+    <script src="../js/task-list.js"></script>
+
+</body>
+</html>

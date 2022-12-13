@@ -8,6 +8,7 @@
     $msg = "";
 
     include 'config.php';
+    include 'spinner.php';
 
 
     if (isset($_POST['submit'])) {
@@ -42,6 +43,7 @@
 
     <!--/Style-CSS -->
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/spinner.css" type="text/css" media="all" />
     <!--//Style-CSS -->
 
     <script src="https://kit.fontawesome.com/af562a2a63.js" crossorigin="anonymous"></script>
@@ -63,11 +65,11 @@
             <div class="workinghny-form-grid">
                 <div class="main-mockup animate__animated animate__pulse" style="height: 570px !important;">
                     <div class="alert-close">
-                        <span class="fa fa-close"></span>
+                        <span class="fa fa-close" style="line-height: 2"></span>
                     </div>
                     <div class="w3l_form align-self">
                         <div class="left_grid_info">
-                            <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -100px; margin-bottom: 50px; text-align: left">Phyrunez</h2>
+                        <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -30px !important; margin-bottom: 80px; text-align: left">Phyrunez</h2>
                             <img src="images/image5.svg" alt="">
                         </div>
                     </div>

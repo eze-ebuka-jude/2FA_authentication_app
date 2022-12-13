@@ -2,6 +2,7 @@
 session_start();
 // error_reporting(0);
 include 'config.php';
+include 'spinner.php';
 // if(strlen($_SESSION['alogin'])=="")
 //     {
 //     header("Location: index.php");
@@ -28,6 +29,7 @@ include 'config.php';
     <link href="//fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/spinner.css" type="text/css" media="all" />
     <link rel="stylesheet" href="css/dashboard.css" type="text/css" media="all" />
     <link rel="stylesheet" href="css/bootstrap.min.css" media="screen" >
     <link rel="stylesheet" href="css/font-awesome.min.css" media="screen" >
@@ -210,6 +212,10 @@ include 'config.php';
             $('.nav_icon').click(function() {
                 $('#wrapper').toggle('toggled')
             })
+
+            // $('.hideIt').click(function() {
+            //     $('.hideIt-2').toggle()
+            // })
         });
 
         $(function(){
@@ -257,7 +263,7 @@ include 'config.php';
     <script src="js/icheck/icheck.min.js"></script>
 
 
-    <script src="js/main.js"></script>
+    <!-- <script src="js/main.js"></script> -->
     <script src="js/production-chart.js"></script>
     <script src="js/traffic-chart.js"></script>
     <script src="js/task-list.js"></script>
