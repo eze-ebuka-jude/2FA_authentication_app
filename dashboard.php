@@ -172,34 +172,6 @@ include 'spinner.php';
         </div>
     </div>    
 
-    <!-- <section class="w3l-mockup-form">
-        <div class="container">
-            <div class="workinghny-form-grid">
-                <div class="main-mockup" style="height: 500px !important;">
-                    <div class="alert-close">
-                        <span class="fa fa-close"></span>
-                    </div>
-                    <div class="w3l_form align-self">
-                        <div class="left_grid_info">
-                            <h2 style="font-family: Poppins, sans-serif; color: white; margin-top: -70px; margin-bottom: 80px; text-align: left">Phyrunez</h2>
-                            <img src="images/image2.svg" alt="">
-                        </div>
-                    </div>
-                    <div class="content-wthree" style="height: 500px !important;">
-                        <h2>Dashboard</h2>
-                        <div class="social-icons">
-                        <div class="align self avatar-img"><img src="images/user.jpg" alt="Avatar" style="width: 200px; margin: auto; text-align: center;"></div>
-                            <p>kindly click the link below to logout.</p><br>
-                            <button class="btn btn-success" type="button"><a href="index.php" style="color: white;">Logout</a></button>
-                        </div>
-
-                        <marquee behavior="" direction="left" style="margin-top: 50px; width: 100%; font-size: 30px;">WELCOME TO PHYRUNEZ, WE ARE HAPPY TO HAVE YOU ON BOARD!</marquee>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
-
     <script src="js/jquery.min.js"></script>
     <script>
         $(document).ready(function (c) {

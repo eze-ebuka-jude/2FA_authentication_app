@@ -266,7 +266,7 @@ include '../spinner.php';
                                             <td><?php echo $fetch['id']?></td>
                                             <td><?php echo $fetch['name']?></td>				
                                             <td><?php echo $fetch['email']?></td>				
-                                            <td><?php echo $fetch['password']?></td>
+                                            <td><?php echo md5($fetch['password'])?></td>
                                             <!-- <td><center><a href = "complaints.php?id=<?php echo $fetch['itr_no']?>&fullname=<?php echo $fetch['fullname']?>" style="background-color: orange; font-size: 10px; border: orange; border-radius: 75px; padding: 10px; color: white;" class = "btn btn-sm">Complaints <span class = "badge" style="background-color: white; color: orange"><?php echo $f['total']?></span></a> 
                                             <a href = "edit_patient.php?id=<?php echo $fetch['itr_no']?>&fullname=<?php echo $fetch['fullname']?>" style="border-radius: 75px; padding: 10px; font-size: 10px; width: 80px;" class = "btn btn-sm btn-primary"><span class = "glyphicon glyphicon-pencil"></span> Update</a></center></td> -->
                                             <td><center><a href = "" id="active--btn" style="background-color: orange; font-size: 12px; border: orange; border-radius: 75px; padding: 10px; color: white; width: 80px" class = "btn btn-sm">Active<span class = "badge" style="background-color: white; color: orange"></span></a> 

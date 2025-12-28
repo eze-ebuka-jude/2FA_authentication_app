@@ -60,7 +60,7 @@ if (isset($_POST['submit'])) {
             <b>Dear User,</b>
             <h3>We received a request to reset your password.</h3>
             <p>Kindly click the link below to reset your password</p>
-            localhost/complete-login/change-password.php
+            192.168.189.42/2FA-authentication-Email/change-password.php
             <br><br>
             <p>With regrads,</p>
             <b>Phyrunez</b>";
